@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Nike Store | Официальный магазин</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #111;
+            line-height: 1.5;
+        }
+
+        /* HEADER */
+        .header {
+            background-color: #000;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff, #e5e5e5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 2px rgba(255,255,255,0.3);
+            cursor: pointer;
+        }
+        .logo span {
+            color: #fff;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .cart-icon {
+            background: #222;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: 600;
+        }
+        .cart-icon:hover {
+            background: #333;
+        }
+        .cart-count {
+            background: #ff3b30;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* MAIN CONTENT */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* HOME PAGE STYLES */
+        .hero {
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            border-radius: 32px;
+            padding: 3rem 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #333;
+        }
+        .history-section, .trust-section {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .history-section h2, .trust-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid #000;
+            padding-left: 1rem;
+        }
+        .history-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .history-text {
+            flex: 2;
+        }
+        .history-image {
+            flex: 1;
+            min-width: 200px;
+        }
+        .history-image img {
+            width: 100%;
+            border-radius: 24px;
+            object-fit: cover;
+        }
+        .trust-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .trust-card {
+            flex: 1;
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 24px;
+            transition: transform 0.2s;
+        }
+        .trust-card:hover {
+            transform: translateY(-5px);
+        }
+        .trust-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .trust-card p {
+            color: #555;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+        }
+        .stat {
+            text-align: center;
+            padding: 1rem;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #000;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        @media (max-width: 768px) {
+            .history-grid {
+                flex-direction: column;
+            }
+            .trust-cards {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* section title для категорий */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #000;
+            padding-left: 1rem;
+        }
+
+        /* карточки товаров */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.25s, box-shadow 0.25s;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .product-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            background: #f0f0f0;
+            transition: transform 0.3s;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.02);
+        }
+        .product-info {
+            padding: 1.2rem;
+        }
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .product-price {
+            font-weight: 700;
+            color: #000;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        .product-category-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            background: #eee;
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+        }
+        .btn-add {
+            background: #000;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            transition: 0.2s;
+        }
+        .btn-add:hover {
+            background: #333;
+        }
+
+        /* детальная страница товара */
+        .product-detail {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .detail-img {
+            flex: 1.2;
+            min-width: 260px;
+        }
+        .detail-img img {
+            width: 100%;
+            border-radius: 24px;
+            object-fit: cover;
+            background: #f8f8f8;
+        }
+        .detail-info {
+            flex: 1;
+            padding: 0.5rem;
+        }
+        .detail-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .detail-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #111;
+            margin: 1rem 0;
+        }
+        .detail-desc {
+            color: #444;
+            margin: 1rem 0;
+            line-height: 1.6;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #000;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* Корзина (боковая панель) */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 420px;
+            max-width: 90vw;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 1rem;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        .cart-items-list {
+            flex: 1;
+            overflow-y: auto;
+            margin: 1rem 0;
+            padding-right: 5px;
+        }
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #f0f0f0;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-item-title {
+            font-weight: 600;
+        }
+        .cart-item-price {
+            font-size: 0.9rem;
+            color: #333;
+        }
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .qty-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff3b30;
+            font-size: 0.75rem;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .cart-total {
+            border-top: 2px solid #000;
+            padding-top: 1rem;
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .empty-cart {
+            text-align: center;
+            color: #888;
+            padding: 2rem;
+        }
+        .checkout-btn {
+            background: #000;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+            display: none;
+        }
+        .overlay.show {
+            display: block;
+        }
+
+        /* кнопка возврата к списку */
+        .back-to-category {
+            margin-bottom: 1.5rem;
+        }
+
+        /* адаптив */
+        @media (max-width: 700px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+            }
+            .product-detail {
+                flex-direction: column;
+            }
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #111;
+            color: #aaa;
+            margin-top: 3rem;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo" id="logoBtn">NIKE<span> Pro | Ekt</span></div>
+    <div class="nav-links">
+        <a data-page="home">ГЛАВНАЯ</a>
+        <a data-gender="men">МУЖСКОЕ</a>
+        <a data-gender="women">ЖЕНСКОЕ</a>
+        <a data-gender="kids">ДЕТСКОЕ</a>
+    </div>
+    <div class="cart-icon" id="cartIconBtn">
+        🛒 КОРЗИНА <span class="cart-count" id="cartCount">0</span>
+    </div>
+</header>
+
+<main class="container" id="app">
+    <!-- динамическое содержимое будет рендериться здесь -->
+</main>
+
+
+<!-- Боковая корзина -->
+<div class="overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <span>Моя корзина</span>
+        <button class="close-cart" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="cart-items-list" id="cartItemsList">
+        <div class="empty-cart">Корзина пуста</div>
+    </div>
+    <div class="cart-total" id="cartTotal">
+        <span>Итого:</span>
+        <span id="totalPrice">0 ₽</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">Оформить заказ</button>
+</div>
+
+<script>
+    // ---------- ТОВАРЫ (NIKE) ----------
+    const products = [
+        // МУЖСКИЕ
+        { id: 1, name: "Nike Air Max 90", gender: "men", price: 12990, description: "Культовые кроссовки с видимой амортизацией Air Max. Верх из кожи и текстиля обеспечивает долговечность и свежий стиль.", image: "https://restokk.ru/images/catalog/30939/krossovki-muzhskie-nike-air-max-90-black-volt-black-volt-light-smoke-grey-2.jpg", categoryLabel: "Мужское" },
+        { id: 2, name: "Nike Air Force 1 '07", gender: "men", price: 10990, description: "Легендарная баскетбольная классика. Белоснежный кожаный верх, амортизация Air-Sole и прочная резиновая подошва.", image: "https://mintstore.ru/upload/resize_cache/iblock/280/930_930_1/no36x2l9lh19kymrzofgiy386lzoh82q.jpg", categoryLabel: "Мужское" },
+        { id: 3, name: "Nike Dunk Low Retro", gender: "men", price: 11990, description: "Возвращение культового силуэта 80-х. Мягкая замша и кожа, идеально для повседневного стиля.", image: "https://cdnya.proimagescdn.ru/images/bimages/1430/DD1391-104-X_1.jpg", categoryLabel: "Мужское" },
+        { id: 4, name: "Nike Air Max 2017", gender: "men", price: 14990, description: "Максимальная амортизация Full-length Air Max. Дышащая сетка и динамичная поддержка.", image: "https://cdn-img.thepoizon.ru/pro-img/cut-img/20251211/4b4f40e549cd4f31a372f6f40d554e41.jpg?x-oss-process=image/format,webp/resize,w_750", categoryLabel: "Мужское" },
+        // ЖЕНСКИЕ
+        { id: 5, name: "Nike Air Max 270", gender: "women", price: 12490, description: "Ультра-мягкая подошва с самым большим воздушным карманом. Стильный дизайн для города.", image: "https://usmall.ru/image/000/00/00/e708887c1b4ffb15eb1a277914a126f8.png", categoryLabel: "Женское" },
+        { id: 6, name: "Nike Blazer Mid '77", gender: "women", price: 8990, description: "Винтажный баскетбольный силуэт. Кожаный верх и классическая резиновая подошва.", image: "https://sneakersearch.ru/wp-content/uploads/2020/07/DC1423600-sneaker-search.jpeg", categoryLabel: "Женское" },
+        { id: 7, name: "Nike Air Zoom Pegasus 40", gender: "women", price: 11490, description: "Идеальный беговой опыт. Реактивная амортизация Zoom Air и дышащая сетка.", image: "https://img-edg.joomcdn.net/85133b1eeacda20890d5993ae68b2218807f116e_1024_1024.jpeg", categoryLabel: "Женское" },
+        { id: 8, name: "Nike Court Vision Low", gender: "women", price: 6990, description: "Ретро-стиль, вдохновленный классическим баскетболом. Натуральная кожа и удобная посадка.", image: "https://img-edg.joomcdn.net/66ec7fbe270116089e8104cfd94401112d6931d5_original.jpeg", categoryLabel: "Женское" },
+        // ДЕТСКИЕ
+        { id: 9, name: "Nike Kids' Court Borough Low", gender: "kids", price: 5490, description: "Прочные детские кроссовки с кожаным верхом. Идеально для активных игр.", image: "https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8b431f2a-06ba-4e33-a183-2766391cb019/COURT+BOROUGH+LOW+RECRAFT+%28PS%29.png", categoryLabel: "Детское" },
+        { id: 10, name: "Nike Kids' Air Max SC", gender: "kids", price: 6490, description: "Легкая амортизация Air Max для детей. Мягкая стелька и яркий дизайн.", image: "https://thedropdate.com/_next/image?url=https%3A%2F%2Fstatic.sneakerjagers.com%2Fproducts%2F660x660%2F538605.jpg&w=3840&q=100", categoryLabel: "Детское" },
+        { id: 11, name: "Nike Kids' Revolution 6", gender: "kids", price: 4490, description: "Повседневные кроссовки с мягкой подошвой. Поддержка и комфорт для маленьких ног.", image: "https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/08ccf259-ca7d-455a-a50b-8c67a95f9bfb/NIKE+REVOLUTION+6+NN+%28PSV%29.png", categoryLabel: "Детское" },
+        { id: 12, name: "Nike Kids' Flex Runner 2", gender: "kids", price: 3990, description: "Легкие, без шнурков, идеальны для детской активности. Быстрая фиксация.", image: "https://media.finishline.com/i/finishline/DJ6040_010_P1", categoryLabel: "Детское" }
+    ];
+
+    // Корзина: { id, quantity }
+    let cart = [];
+
+    // Загрузка корзины из localStorage
+    function loadCart() {
+        const saved = localStorage.getItem("nikeCart");
+        if (saved) {
+            try {
+                cart = JSON.parse(saved);
+            } catch(e) { cart = []; }
+        } else {
+            cart = [];
+        }
+        updateCartUI();
+    }
+
+    function saveCart() {
+        localStorage.setItem("nikeCart", JSON.stringify(cart));
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cartCount').innerText = totalItems;
+        
+        const cartContainer = document.getElementById('cartItemsList');
+        if (!cartContainer) return;
+        
+        if (cart.length === 0) {
+            cartContainer.innerHTML = '<div class="empty-cart">Корзина пуста</div>';
+            document.getElementById('totalPrice').innerText = '0 ₽';
+            return;
+        }
+        
+        let itemsHtml = '';
+        let total = 0;
+        cart.forEach(cartItem => {
+            const product = products.find(p => p.id === cartItem.id);
+            if (!product) return;
+            const subtotal = product.price * cartItem.quantity;
+            total += subtotal;
+            itemsHtml += `
+                <div class="cart-item" data-id="${product.id}">
+                    <img class="cart-item-img" src="${product.image}" alt="${product.name}">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${product.name}</div>
+                        <div class="cart-item-price">${product.price.toLocaleString()} ₽</div>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" data-id="${product.id}" data-delta="-1">-</button>
+                            <span>${cartItem.quantity}</span>
+                            <button class="qty-btn" data-id="${product.id}" data-delta="1">+</button>
+                            <button class="remove-item" data-id="${product.id}">Удалить</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        cartContainer.innerHTML = itemsHtml;
+        document.getElementById('totalPrice').innerText = total.toLocaleString() + ' ₽';
+        
+        document.querySelectorAll('.qty-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.dataset.id);
+                const delta = parseInt(btn.dataset.delta);
+                updateQuantity(id, delta);
+            });
+        });
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.dataset.id);
+                removeFromCart(id);
+            });
+        });
+    }
+    
+    function addToCart(productId) {
+        const existing = cart.find(item => item.id === productId);
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({ id: productId, quantity: 1 });
+        }
+        saveCart();
+        showCartSidebar();
+    }
+    
+    function updateQuantity(productId, delta) {
+        const index = cart.findIndex(item => item.id === productId);
+        if (index !== -1) {
+            const newQty = cart[index].quantity + delta;
+            if (newQty <= 0) {
+                cart.splice(index, 1);
+            } else {
+                cart[index].quantity = newQty;
+            }
+            saveCart();
+        }
+    }
+    
+    function removeFromCart(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        saveCart();
+    }
+    
+    // ------ Управление отображением страниц ------
+    let currentView = { type: 'home' }; // 'home', 'category', 'detail'
+    let selectedProductId = null;
+    let currentGender = 'men';
+    
+    function render() {
+        const app = document.getElementById('app');
+        if (!app) return;
+        
+        if (currentView.type === 'home') {
+            renderHome();
+        } else if (currentView.type === 'category') {
+            renderCategory(currentGender);
+        } else if (currentView.type === 'detail') {
+            renderProductDetail(selectedProductId);
+        }
+    }
+    
+    // ГЛАВНАЯ СТРАНИЦА с историей и доверием
+    function renderHome() {
+        const html = `
+            <div class="hero">
+                <h1>Nike — Просто сделай это</h1>
+                <p>Инновации, вдохновение и стиль для каждого. Откройте мир Nike, где технологии встречаются с комфортом.</p>
+            </div>
+            <div class="history-section">
+                <h2>История компании Nike</h2>
+                <div class="history-grid">
+                    <div class="history-text">
+                        <p>Компания Nike была основана в 1964 году под названием Blue Ribbon Sports Биллом Бауэрманом и Филом Найтом. Официальное название Nike, Inc. появилось в 1971 году. С самого начала миссия бренда заключалась в создании инновационной обуви для спортсменов.</p>
+                        <p>В 1972 году Nike представила свои первые кроссовки с «галочкой» — легендарным логотипом Swoosh. В 1980-х бренд заключил контракт с Майклом Джорданом, выпустив линейку Air Jordan, которая навсегда изменила индустрию спортивной обуви.</p>
+                        <p>Сегодня Nike — это не просто одежда и обувь, а символ стремления к победе, самосовершенствованию и смелости быть собой. Компания продолжает внедрять передовые технологии, такие как Air Max, Flyknit, Dri-FIT и устойчивые материалы.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="trust-section">
+                <h2>Почему Nike заслуживает доверия</h2>
+                <div class="trust-cards">
+                    <div class="trust-card">
+                        <h3>🏆 Мировое признание</h3>
+                        <p>Nike — официальный партнер тысяч профессиональных спортсменов и крупнейших спортивных событий. Бренд номер 1 в мире спортивной индустрии.</p>
+                    </div>
+                    <div class="trust-card">
+                        <h3>🔬 Инновации</h3>
+                        <p>Технологии Nike Air, ZoomX, FlyEase и устойчивые материалы делают продукцию максимально комфортной и долговечной.</p>
+                    </div>
+                    <div class="trust-card">
+                        <h3>🌍 Ответственность</h3>
+                        <p>Программа Move to Zero направлена на снижение углеродного следа и использование переработанных материалов. Nike заботится о планете.</p>
+                    </div>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">лет инноваций</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">10 000+</div>
+                        <div class="stat-label">атлетов по всему миру</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">190+</div>
+                        <div class="stat-label">стран присутствия</div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.getElementById('app').innerHTML = html;
+    }
+    
+    function renderCategory(gender) {
+        const filtered = products.filter(p => p.gender === gender);
+        const genderNames = { men: 'МУЖСКАЯ КОЛЛЕКЦИЯ', women: 'ЖЕНСКАЯ КОЛЛЕКЦИЯ', kids: 'ДЕТСКАЯ КОЛЛЕКЦИЯ' };
+        const title = genderNames[gender] || 'Коллекция';
+        
+        let html = `<div class="section-title">${title}</div>`;
+        html += `<div class="products-grid">`;
+        filtered.forEach(product => {
+            html += `
+                <div class="product-card" data-id="${product.id}">
+                    <img class="product-img" src="${product.image}" alt="${product.name}" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-price">${product.price.toLocaleString()} ₽</div>
+                        <span class="product-category-badge">${product.categoryLabel}</span>
+                        <button class="btn-add" data-id="${product.id}">Добавить в корзину</button>
+                    </div>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        document.getElementById('app').innerHTML = html;
+        
+        document.querySelectorAll('.product-card').forEach(card => {
+            const id = parseInt(card.dataset.id);
+            card.addEventListener('click', (e) => {
+                if (e.target.classList.contains('btn-add')) return;
+                currentView = { type: 'detail' };
+                selectedProductId = id;
+                render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        document.querySelectorAll('.btn-add').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.dataset.id);
+                addToCart(id);
+            });
+        });
+    }
+    
+    function renderProductDetail(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) {
+            currentView = { type: 'home' };
+            render();
+            return;
+        }
+        
+        const html = `
+            <div class="back-to-category">
+                <button class="back-btn" id="backToListBtn">← Вернуться к ${product.gender === 'men' ? 'мужской' : product.gender === 'women' ? 'женской' : 'детской'} коллекции</button>
+            </div>
+            <div class="product-detail">
+                <div class="detail-img">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="detail-info">
+                    <h1 class="detail-title">${product.name}</h1>
+                    <div class="detail-price">${product.price.toLocaleString()} ₽</div>
+                    <p class="detail-desc">${product.description}</p>
+                    <button class="btn-add" id="detailAddToCart" data-id="${product.id}" style="width: auto; padding: 0.8rem 2rem;">Добавить в корзину</button>
+                </div>
+            </div>
+        `;
+        document.getElementById('app').innerHTML = html;
+        
+        document.getElementById('backToListBtn').addEventListener('click', () => {
+            currentView = { type: 'category', gender: product.gender };
+            currentGender = product.gender;
+            render();
+        });
+        
+        document.getElementById('detailAddToCart').addEventListener('click', (e) => {
+            const id = parseInt(e.currentTarget.dataset.id);
+            addToCart(id);
+        });
+    }
+    
+    // ----- Корзина боковая панель -----
+    function showCartSidebar() {
+        document.getElementById('cartSidebar').classList.add('open');
+        document.getElementById('cartOverlay').classList.add('show');
+        updateCartUI();
+    }
+    
+    function closeCartSidebar() {
+        document.getElementById('cartSidebar').classList.remove('open');
+        document.getElementById('cartOverlay').classList.remove('show');
+    }
+    
+    // ----- Инициализация и обработка навигации -----
+    function initNavigation() {
+        // Навигация по разделам
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const gender = link.getAttribute('data-gender');
+                const page = link.getAttribute('data-page');
+                if (page === 'home') {
+                    currentView = { type: 'home' };
+                    render();
+                } else if (gender === 'men' || gender === 'women' || gender === 'kids') {
+                    currentView = { type: 'category' };
+                    currentGender = gender;
+                    render();
+                }
+            });
+        });
+        
+        // Логотип ведет на главную
+        document.getElementById('logoBtn').addEventListener('click', () => {
+            currentView = { type: 'home' };
+            render();
+        });
+        
+        // Корзина
+        document.getElementById('cartIconBtn').addEventListener('click', showCartSidebar);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCartSidebar);
+        document.getElementById('cartOverlay').addEventListener('click', closeCartSidebar);
+        
+        // Оформление заказа
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Корзина пуста! Добавьте товары.');
+                return;
+            }
+            alert(`Спасибо за заказ! Общая сумма: ${document.getElementById('totalPrice').innerText}\nТовары: ${cart.reduce((s, i) => s + i.quantity, 0)} шт.`);
+            cart = [];
+            saveCart();
+            closeCartSidebar();
+            render();
+        });
+    }
+    
+    // старт приложения
+    function startApp() {
+        loadCart();
+        initNavigation();
+        // По умолчанию показываем главную страницу
+        currentView = { type: 'home' };
+        render();
+    }
+    
+    startApp();
+</script>
+</body>
+</html>
